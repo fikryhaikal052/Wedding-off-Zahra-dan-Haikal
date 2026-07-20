@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Jundiah & Fikry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fcfbf7;
+            --primary-gold: #c5a059;
+            --dark-gold: #9a722c;
+            --text-dark: #2c2c2c;
+            --text-muted: #666666;
+            --border-gold: rgba(197, 160, 89, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* Border Ornament */
+        .frame-border {
+            position: fixed;
+            top: 15px;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 450px;
+            border: 1px solid var(--primary-gold);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .frame-border::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            right: 4px;
+            border: 1px solid var(--border-gold);
+        }
+
+        /* Cover Overlay */
+        .cover-overlay {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            background: linear-gradient(rgba(252, 251, 247, 0.95), rgba(252, 251, 247, 0.95)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80') center/cover;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .cover-overlay.open {
+            transform: translate(-50%, -100%);
+        }
+
+        .monogram {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .guest-box {
+            margin: 25px 0;
+            padding: 15px 25px;
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        .guest-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-gold);
+            margin-top: 5px;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-open:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.6);
+        }
+
+        /* Music Floating Button */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: calc(50% - 220px);
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gold);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 90;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 480px) {
+            .music-btn {
+                right: 20px;
+            }
+        }
+
+        /* Main Content Sections */
+        section {
+            padding: 40px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--dark-gold);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        .opening-text {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .couple-card {
+            margin: 20px 0;
+        }
+
+        .couple-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--dark-gold);
+            margin-bottom: 5px;
+        }
+
+        .parents {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Countdown */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .timer-box {
+            background: white;
+            border: 1px solid var(--border-gold);
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 65px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .timer-num {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-gold);
+        }
+
+        .timer-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Event Details */
+        .event-card {
+            background: white;
+            border: 1px solid var(--border-gold);
+            padding: 25px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .event-title {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .event-info {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .btn-action {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--dark-gold);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-action:hover {
+            background: var(--primary-gold);
+            color: white;
+        }
+
+        /* Gift Section */
+        .gift-box {
+            background: white;
+            border: 1px solid var(--border-gold);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .account-num {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--dark-gold);
+            letter-spacing: 1px;
+            margin: 10px 0;
+        }
+
+        /* Form Controls */
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            background: white;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .btn-submit {
+            background: var(--dark-gold);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .messages-list {
+            margin-top: 20px;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .msg-item {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-gold);
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+        }
+
+        .msg-name {
+            font-weight: 600;
+            color: var(--dark-gold);
+        }
+
+        .msg-status {
+            font-size: 0.65rem;
+            background: rgba(197, 160, 89, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--dark-gold);
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="frame-border"></div>
+
+    <!-- Cover Overlay -->
+    <div class="cover-overlay" id="cover">
+        <div class="monogram">J & F</div>
+        <p style="font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 3px; color: var(--dark-gold);">UNDANGAN PERNIKAHAN</p>
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--text-dark); margin: 15px 0;">Jundiah & Fikry</h1>
+        
+        <div class="guest-box">
+            <p style="font-size: 0.75rem; color: var(--text-muted);">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <div class="guest-name" id="guestName">Guru SIT Al-Hikmah Kuala Tungkal</div>
+        </div>
+
+        <button class="btn-open" onclick="openInvitation()"><i class="fa-solid fa-envelope-open" style="margin-right: 8px;"></i> Buka Undangan</button>
+    </div>
+
+    <!-- Floating Music Toggle -->
+    <div class="music-btn" onclick="toggleMusic()">
+        <i class="fa-solid fa-music" id="musicIcon"></i>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=wedding-piano-112623.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Mobile Container -->
+    <div class="mobile-container">
+        
+        <!-- Opening Section (Opsi A) -->
+        <section style="padding-top: 60px;">
+            <p style="font-size: 0.75rem; letter-spacing: 2px; color: var(--dark-gold); margin-bottom: 10px;">THE WEDDING OF</p>
+            <div class="script-title">Jundiah & Fikry</div>
+            <p style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 25px;">Rabu, 07 Juli 2027</p>
+
+            <p class="opening-text" style="font-style: italic;">
+                "Assalamu’alaikum Warahmatullahi Wabarakatuh"<br><br>
+                Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang.
+                Sungguh, kami melihat tanda-tanda kebesaran Allah melalui dipertemukannya dua hati.
+                Atas izin dan rahmat-Nya, kami bermaksud mengikat janji suci dan menyempurnakan separuh agama dalam ikatan pernikahan yang barakah.
+            </p>
+        </section>
+
+        <!-- Couple Section -->
+        <section>
+            <div class="section-title">Mempelai</div>
+
+            <div class="couple-card">
+                <div class="couple-name">Jundiah Zahrah Salsabila, S.Pd</div>
+                <p class="parents">Putri Pertama dari<br><b>Bapak Arta Rinaldo & Ibu Eny Arta</b></p>
+            </div>
+
+            <p style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--primary-gold); margin: 15px 0;">&</p>
+
+            <div class="couple-card">
+                <div class="couple-name">Fikry Haikal, S.Ag</div>
+                <p class="parents">Putra ke-2 dari<br><b>Bapak M. Toher & Ibu Khairul Abidah</b></p>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section style="background: rgba(197, 160, 89, 0.03);">
+            <div class="section-title">Menghitung Hari</div>
+            <div class="timer-container">
+                <div class="timer-box"><div class="timer-num" id="days">00</div><div class="timer-label">Hari</div></div>
+                <div class="timer-box"><div class="timer-num" id="hours">00</div><div class="timer-label">Jam</div></div>
+                <div class="timer-box"><div class="timer-num" id="minutes">00</div><div class="timer-label">Menit</div></div>
+                <div class="timer-box"><div class="timer-num" id="seconds">00</div><div class="timer-label">Detik</div></div>
+            </div>
+        </section>
+
+        <!-- Event Section -->
+        <section>
+            <div class="section-title">Rangkaian Acara</div>
+
+            <div class="event-card">
+                <div class="event-title">AKAD NIKAH</div>
+                <p class="event-info"><i class="fa-regular fa-calendar-check" style="color: var(--primary-gold);"></i> Rabu, 7 Juli 2027</p>
+                <p class="event-info"><i class="fa-regular fa-clock" style="color: var(--primary-gold);"></i> Pukul 08.00 WIB - Selesai</p>
+                <p class="event-info"><i class="fa-solid fa-location-dot" style="color: var(--primary-gold);"></i> Gedung Petro Berkah, Kuala Tungkal</p>
+            </div>
+
+            <div class="event-card">
+                <div class="event-title">RESEPSI</div>
+                <p class="event-info"><i class="fa-regular fa-calendar-check" style="color: var(--primary-gold);"></i> Rabu, 7 Juli 2027</p>
+                <p class="event-info"><i class="fa-regular fa-clock" style="color: var(--primary-gold);"></i> Pukul 10.00 WIB - Selesai</p>
+                <p class="event-info"><i class="fa-solid fa-location-dot" style="color: var(--primary-gold);"></i> Gedung Petro Berkah, Kuala Tungkal</p>
+            </div>
+
+            <a href="https://maps.google.com" target="_blank" class="btn-action"><i class="fa-solid fa-map-location-dot"></i> Buka Google Maps</a>
+        </section>
+
+        <!-- E-Gift Section -->
+        <section style="background: rgba(197, 160, 89, 0.03);">
+            <div class="section-title">Tanda Kasih</div>
+            <p class="opening-text">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberi tanda kasih, dapat melalui dompet digital berikut:</p>
+
+            <div class="gift-box">
+                <p style="font-weight: 600; color: #118eea;"><i class="fa-solid fa-wallet"></i> DANA</p>
+                <div class="account-num" id="danaNum">085159333450</div>
+                <p class="parents">a.n. Fikry Haikal</p>
+                <button class="btn-action" onclick="copyDana()" id="copyBtn"><i class="fa-regular fa-copy"></i> Salin Nomor</button>
+            </div>
+        </section>
+
+        <!-- Guestbook / RSVP -->
+        <section>
+            <div class="section-title">Buku Tamu & Doa</div>
+            
+            <form id="rsvpForm" onsubmit="submitRSVP(event)">
+                <input type="text" id="guestInputName" placeholder="Nama Anda" required>
+                <select id="attendance">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Tidak Hadir">Tidak Hadir</option>
+                    <option value="Ragu-ragu">Masih Ragu-ragu</option>
+                </select>
+                <textarea id="messageInput" rows="3" placeholder="Tuliskan ucapan & doa restu..." required></textarea>
+                <button type="submit" class="btn-submit">Kirim Ucapan</button>
+            </form>
+
+            <div class="messages-list" id="messagesList">
+                <div class="msg-item">
+                    <span class="msg-name">Guru SIT Al-Hikmah</span> <span class="msg-status">Hadir</span>
+                    <p style="margin-top: 5px; color: #555;">Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Selamat untuk Jundiah & Fikry!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 20px; font-size: 0.75rem; color: var(--text-muted);">
+            <p>Terima Kasih Atas Doa & Restu Anda</p>
+            <p style="font-family: 'Cinzel', serif; font-weight: bold; color: var(--dark-gold); margin-top: 5px;">Jundiah & Fikry</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Set Guest Name from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const toParam = urlParams.get('to');
+        if (toParam) {
+            document.getElementById('guestName').innerText = toParam;
+            document.getElementById('guestInputName').value = toParam;
+        }
+
+        // Music controller
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function openInvitation() {
+            document.getElementById('cover').classList.add('open');
+            music.play();
+            isPlaying = true;
+            document.getElementById('musicIcon').className = 'fa-solid fa-compact-disc fa-spin';
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                document.getElementById('musicIcon').className = 'fa-solid fa-music';
+            } else {
+                music.play();
+                document.getElementById('musicIcon').className = 'fa-solid fa-compact-disc fa-spin';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Countdown Timer
+        const targetDate = new Date('July 7, 2027 08:00:00').getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            }
+        }, 1000);
+
+        // Copy DANA Number
+        function copyDana() {
+            const num = document.getElementById('danaNum').innerText;
+            navigator.clipboard.writeText(num);
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin Nomor';
+            }, 2000);
+        }
+
+        // RSVP Form
+        function submitRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestInputName').value;
+            const status = document.getElementById('attendance').value;
+            const msg = document.getElementById('messageInput').value;
+
+            const msgList = document.getElementById('messagesList');
+            const newMsg = document.createElement('div');
+            newMsg.className = 'msg-item';
+            newMsg.innerHTML = `<span class="msg-name">${name}</span> <span class="msg-status">${status}</span><p style="margin-top: 5px; color: #555;">${msg}</p>`;
+            
+            msgList.prepend(newMsg);
+            document.getElementById('messageInput').value = '';
+            alert('Terima kasih atas ucapan dan konfirmasinya!');
+        }
+    </script>
+</body>
+</html>
